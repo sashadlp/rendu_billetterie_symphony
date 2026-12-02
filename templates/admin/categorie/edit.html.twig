@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'categorie.titre.modification'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'categorie.titre.modification'|trans }}</h1>
+
+    {% include 'admin/categorie/_form.html.twig' %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{# Liens d'administration, à inclure dans la liste <ul> de la navbar #}
+{% trans_default_domain 'admin' %}
+{% if is_granted('ROLE_ADMIN') %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_admin_categorie_index') }}">{{ 'menu.categories'|trans }}</a>
+    </li>
+{% endif %}

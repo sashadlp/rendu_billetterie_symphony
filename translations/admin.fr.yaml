@@ -1,0 +1,27 @@
+menu:
+    categories: Catégories
+
+action:
+    titre: Actions
+    ajouter: Ajouter
+    modifier: Modifier
+    supprimer: Supprimer
+    enregistrer: Enregistrer
+    retour: Retour à la liste
+
+flash:
+    jeton_invalide: "Action refusée : jeton de sécurité invalide, veuillez réessayer."
+
+categorie:
+    nom: Nom
+    aucune: Aucune catégorie pour le moment.
+    confirmer_suppression: Supprimer cette catégorie ?
+    titre:
+        liste: Gestion des catégories
+        ajout: Ajouter une catégorie
+        modification: Modifier la catégorie
+    flash:
+        ajoutee: La catégorie a été ajoutée.
+        modifiee: La catégorie a été modifiée.
+        supprimee: La catégorie a été supprimée.
+        utilisee: "Suppression impossible : cette catégorie contient des événements."

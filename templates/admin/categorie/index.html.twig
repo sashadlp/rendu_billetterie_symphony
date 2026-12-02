@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'categorie.titre.liste'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'categorie.titre.liste'|trans }}</h1>
+
+    <a class="btn btn-primary mb-3" href="{{ path('app_admin_categorie_new') }}">{{ 'action.ajouter'|trans }}</a>
+
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th scope="col">{{ 'categorie.nom'|trans }}</th>
+                <th scope="col">{{ 'action.titre'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for categorie in categories %}
+                <tr>
+                    <td>{{ categorie.nom }}</td>
+                    <td>
+                        <a class="btn btn-sm btn-secondary" href="{{ path('app_admin_categorie_edit', {id: categorie.id}) }}">{{ 'action.modifier'|trans }}</a>
+                        {# Suppression en POST avec jeton CSRF, confirmation affichée par Turbo #}
+                        <form class="d-inline" method="post" action="{{ path('app_admin_categorie_delete', {id: categorie.id}) }}" data-turbo-confirm="{{ 'categorie.confirmer_suppression'|trans }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ categorie.id) }}">
+                            <button class="btn btn-sm btn-danger">{{ 'action.supprimer'|trans }}</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="2">{{ 'categorie.aucune'|trans }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

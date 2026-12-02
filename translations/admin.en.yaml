@@ -1,0 +1,27 @@
+menu:
+    categories: Categories
+
+action:
+    titre: Actions
+    ajouter: Add
+    modifier: Edit
+    supprimer: Delete
+    enregistrer: Save
+    retour: Back to list
+
+flash:
+    jeton_invalide: "Action denied: invalid security token, please try again."
+
+categorie:
+    nom: Name
+    aucune: No categories yet.
+    confirmer_suppression: Delete this category?
+    titre:
+        liste: Manage categories
+        ajout: Add a category
+        modification: Edit category
+    flash:
+        ajoutee: The category has been added.
+        modifiee: The category has been updated.
+        supprimee: The category has been deleted.
+        utilisee: "Cannot delete: this category contains events."

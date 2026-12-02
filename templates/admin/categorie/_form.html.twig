@@ -1,0 +1,7 @@
+{# Formulaire commun à l'ajout et à la modification #}
+{% trans_default_domain 'admin' %}
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn btn-primary">{{ 'action.enregistrer'|trans }}</button>
+    <a class="btn btn-link" href="{{ path('app_admin_categorie_index') }}">{{ 'action.retour'|trans }}</a>
+{{ form_end(form) }}
