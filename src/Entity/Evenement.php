@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EvenementRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -18,21 +19,31 @@ class Evenement
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
     private ?string $titre = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank]
     private ?string $description = null;
 
     #[ORM\Column]
+    #[Assert\NotNull]
     private ?\DateTimeImmutable $dateEvenement = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
     private ?string $lieu = null;
 
     #[ORM\Column]
+    #[Assert\NotNull]
+    #[Assert\Positive]
     private ?int $nbPlaces = null;
 
     #[ORM\Column]
+    #[Assert\NotNull]
+    #[Assert\PositiveOrZero]
     private ?float $prix = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -43,12 +54,13 @@ class Evenement
 
     #[ORM\ManyToOne(inversedBy: 'evenements')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull]
     private ?Categorie $categorie = null;
 
     /**
      * @var Collection<int, Reservation>
      */
-    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'evenement')]
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'evenement', cascade: ['remove'])]
     private Collection $reservations;
 
     public function __construct()
@@ -77,7 +89,7 @@ class Evenement
         return $this->titre;
     }
 
-    public function setTitre(string $titre): static
+    public function setTitre(?string $titre): static
     {
         $this->titre = $titre;
 
@@ -89,7 +101,7 @@ class Evenement
         return $this->description;
     }
 
-    public function setDescription(string $description): static
+    public function setDescription(?string $description): static
     {
         $this->description = $description;
 
@@ -101,7 +113,7 @@ class Evenement
         return $this->dateEvenement;
     }
 
-    public function setDateEvenement(\DateTimeImmutable $dateEvenement): static
+    public function setDateEvenement(?\DateTimeImmutable $dateEvenement): static
     {
         $this->dateEvenement = $dateEvenement;
 
@@ -113,7 +125,7 @@ class Evenement
         return $this->lieu;
     }
 
-    public function setLieu(string $lieu): static
+    public function setLieu(?string $lieu): static
     {
         $this->lieu = $lieu;
 
@@ -125,11 +137,26 @@ class Evenement
         return $this->nbPlaces;
     }
 
-    public function setNbPlaces(int $nbPlaces): static
+    public function setNbPlaces(?int $nbPlaces): static
     {
         $this->nbPlaces = $nbPlaces;
 
         return $this;
+    }
+
+    /**
+     * Places de l'événement moins celles des réservations non annulées
+     */
+    public function getPlacesRestantes(): int
+    {
+        $placesReservees = 0;
+        foreach ($this->reservations as $reservation) {
+            if ($reservation->isEtat()) {
+                $placesReservees += $reservation->getNbPlaces();
+            }
+        }
+
+        return $this->nbPlaces - $placesReservees;
     }
 
     public function getPrix(): ?float
@@ -137,7 +164,7 @@ class Evenement
         return $this->prix;
     }
 
-    public function setPrix(float $prix): static
+    public function setPrix(?float $prix): static
     {
         $this->prix = $prix;
 
