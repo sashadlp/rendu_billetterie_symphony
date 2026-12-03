@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Billetterie{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Événements à venir</h1>
+
+    {# Filtre par catégorie #}
+    <div class="mb-4">
+        <a href="{{ path('app_home') }}" class="btn btn-sm {{ categorieActive is null ? 'btn-primary' : 'btn-outline-primary' }}">
+            Toutes les catégories
+        </a>
+        {% for categorie in categories %}
+            <a href="{{ path('app_home', { categorie: categorie.id }) }}"
+               class="btn btn-sm {{ categorieActive == categorie.id ? 'btn-primary' : 'btn-outline-primary' }}">
+                {{ categorie.nom }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {# Liste des événements #}
+    {% if evenements is empty %}
+        <div class="alert alert-info">Aucun événement à venir pour le moment.</div>
+    {% else %}
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for evenement in evenements %}
+                <div class="col">
+                    <div class="card h-100">
+                        {% if evenement.affiche %}
+                            <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" class="card-img-top" alt="{{ evenement.titre }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">{{ evenement.categorie.nom }}</span>
+                            <h5 class="card-title">{{ evenement.titre }}</h5>
+                            <p class="card-text text-muted mb-1">
+                                {{ evenement.dateEvenement|date('d/m/Y à H:i') }} — {{ evenement.lieu }}
+                            </p>
+                            <p class="fw-bold">{{ evenement.prix }} €</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

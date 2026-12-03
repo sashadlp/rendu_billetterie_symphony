@@ -1,6 +1,6 @@
 # Projet Billetterie — Évaluation Symfony 8
 
-**Auteur :** Sasha Passas Youssi
+**Auteurs :** Sasha Passas Youssi et Leo Murça
 
 ## Installation du projet
 
