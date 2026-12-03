@@ -1,12 +1,14 @@
 menu:
     evenements: Events
     categories: Categories
+    super_admin: Super admin
 
 action:
     titre: Actions
     ajouter: Add
     modifier: Edit
     supprimer: Delete
+    reservations: Bookings
     enregistrer: Save
     retour: Back to list
 
@@ -47,3 +49,21 @@ evenement:
         modifie: The event has been updated.
         supprime: The event has been deleted.
         affiche_erreur: The poster could not be saved.
+
+super_admin:
+    aucun_complet: No sold-out events yet.
+    aucune_reservation: No bookings for this event.
+    aucun_inscrit: No sign-ups today.
+    titre:
+        complets: Sold-out events
+        reservations: "Bookings: %evenement%"
+        inscrits: Today's sign-ups
+    champ:
+        nom: Name
+        email: Email address
+        date_reservation: Booking date
+        date_inscription: Sign-up date
+        etat: Status
+    etat:
+        active: Active
+        annulee: Cancelled

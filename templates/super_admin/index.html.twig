@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'super_admin.titre.complets'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'super_admin.titre.complets'|trans }}</h1>
+
+    <a class="btn btn-primary mb-3" href="{{ path('app_super_admin_inscrits') }}">{{ 'super_admin.titre.inscrits'|trans }}</a>
+
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th scope="col">{{ 'evenement.champ.titre'|trans }}</th>
+                <th scope="col">{{ 'evenement.champ.date'|trans }}</th>
+                <th scope="col">{{ 'evenement.champ.lieu'|trans }}</th>
+                <th scope="col">{{ 'evenement.champ.places'|trans }}</th>
+                <th scope="col">{{ 'action.titre'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for evenement in evenements %}
+                <tr>
+                    <td>{{ evenement.titre }}</td>
+                    <td>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+                    <td>{{ evenement.lieu }}</td>
+                    <td>{{ evenement.nbPlaces }}</td>
+                    <td>
+                        <a class="btn btn-sm btn-secondary" href="{{ path('app_super_admin_reservations', {id: evenement.id}) }}">{{ 'action.reservations'|trans }}</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">{{ 'super_admin.aucun_complet'|trans }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

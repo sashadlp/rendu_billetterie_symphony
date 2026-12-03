@@ -9,3 +9,6 @@
         <button class="btn btn-sm btn-danger">{{ 'action.supprimer'|trans }}</button>
     </form>
 {% endif %}
+{% if is_granted('ROLE_SUPER_ADMIN') %}
+    <a class="btn btn-sm btn-info" href="{{ path('app_super_admin_reservations', {id: evenement.id}) }}">{{ 'action.reservations'|trans }}</a>
+{% endif %}

@@ -1,12 +1,14 @@
 menu:
     evenements: Événements
     categories: Catégories
+    super_admin: Super admin
 
 action:
     titre: Actions
     ajouter: Ajouter
     modifier: Modifier
     supprimer: Supprimer
+    reservations: Réservations
     enregistrer: Enregistrer
     retour: Retour à la liste
 
@@ -47,3 +49,21 @@ evenement:
         modifie: L'événement a été modifié.
         supprime: L'événement a été supprimé.
         affiche_erreur: L'affiche n'a pas pu être enregistrée.
+
+super_admin:
+    aucun_complet: Aucun événement complet pour le moment.
+    aucune_reservation: Aucune réservation pour cet événement.
+    aucun_inscrit: Aucune inscription aujourd'hui.
+    titre:
+        complets: Événements complets
+        reservations: "Réservations : %evenement%"
+        inscrits: Inscrits du jour
+    champ:
+        nom: Nom
+        email: Adresse email
+        date_reservation: Date de réservation
+        date_inscription: Date d'inscription
+        etat: État
+    etat:
+        active: Active
+        annulee: Annulée
