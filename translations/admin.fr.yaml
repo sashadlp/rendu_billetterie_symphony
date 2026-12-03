@@ -15,7 +15,6 @@ flash:
 categorie:
     nom: Nom
     aucune: Aucune catégorie pour le moment.
-    confirmer_suppression: Supprimer cette catégorie ?
     titre:
         liste: Gestion des catégories
         ajout: Ajouter une catégorie

@@ -21,9 +21,9 @@
                     <td>{{ categorie.nom }}</td>
                     <td>
                         <a class="btn btn-sm btn-secondary" href="{{ path('app_admin_categorie_edit', {id: categorie.id}) }}">{{ 'action.modifier'|trans }}</a>
-                        {# Suppression en POST avec jeton CSRF, confirmation affichée par Turbo #}
-                        <form class="d-inline" method="post" action="{{ path('app_admin_categorie_delete', {id: categorie.id}) }}" data-turbo-confirm="{{ 'categorie.confirmer_suppression'|trans }}">
-                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ categorie.id) }}">
+                        {# Suppression en POST avec jeton CSRF #}
+                        <form class="d-inline" method="post" action="{{ path('app_admin_categorie_delete', {id: categorie.id}) }}">
+                            <input type="hidden" name="csrf" value="{{ csrf_token('delete' ~ categorie.id) }}">
                             <button class="btn btn-sm btn-danger">{{ 'action.supprimer'|trans }}</button>
                         </form>
                     </td>

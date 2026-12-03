@@ -71,7 +71,7 @@ class CategorieController extends AbstractController
     #[Route('/{id}/supprimer', name: 'delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Request $request, Categorie $categorie): Response
     {
-        if (!$this->isCsrfTokenValid('delete'.$categorie->getId(), $request->getPayload()->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('delete'.$categorie->getId(), $request->request->get('csrf'))) {
             $this->addFlash('danger', $this->translator->trans('flash.jeton_invalide', [], 'admin'));
         } elseif (!$categorie->getEvenements()->isEmpty()) {
             // Un événement a toujours une catégorie : on ne supprime pas une catégorie utilisée

@@ -74,7 +74,7 @@ class CategorieControllerTest extends WebTestCase
         $this->connecter('ROLE_ADMIN');
         $categorie = $this->creerCategorie();
 
-        $this->client->request('POST', '/admin/categorie/'.$categorie->getId().'/supprimer', ['_token' => 'faux']);
+        $this->client->request('POST', '/admin/categorie/'.$categorie->getId().'/supprimer', ['csrf' => 'faux']);
 
         self::assertResponseRedirects('/admin/categorie');
         self::assertSame(1, $this->em->getRepository(Categorie::class)->count([]));

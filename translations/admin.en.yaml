@@ -15,7 +15,6 @@ flash:
 categorie:
     nom: Name
     aucune: No categories yet.
-    confirmer_suppression: Delete this category?
     titre:
         liste: Manage categories
         ajout: Add a category
