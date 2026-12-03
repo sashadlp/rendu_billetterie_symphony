@@ -1,4 +1,5 @@
 menu:
+    evenements: Events
     categories: Categories
 
 action:
@@ -24,3 +25,25 @@ categorie:
         modifiee: The category has been updated.
         supprimee: The category has been deleted.
         utilisee: "Cannot delete: this category contains events."
+
+evenement:
+    aucun: No events yet.
+    choisir_categorie: Choose a category
+    titre:
+        liste: Manage events
+        ajout: Add an event
+        modification: Edit event
+    champ:
+        titre: Title
+        categorie: Category
+        description: Description
+        date: Date and time
+        lieu: Venue
+        places: Number of seats
+        prix: Price (€)
+        affiche: Poster (JPG or PNG, 1 MB maximum)
+    flash:
+        ajoute: The event has been added.
+        modifie: The event has been updated.
+        supprime: The event has been deleted.
+        affiche_erreur: The poster could not be saved.

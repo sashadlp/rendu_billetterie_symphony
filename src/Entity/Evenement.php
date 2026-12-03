@@ -79,6 +79,18 @@ class Evenement
         }
     }
 
+    /**
+     * Supprime le fichier de l'affiche une fois l'événement supprimé de la base
+     */
+    #[ORM\PostRemove]
+    public function supprimerAffiche(): void
+    {
+        $chemin = __DIR__.'/../../public/uploads/affiches/'.$this->affiche;
+        if ($this->affiche !== null && file_exists($chemin)) {
+            unlink($chemin);
+        }
+    }
+
     public function getId(): ?int
     {
         return $this->id;

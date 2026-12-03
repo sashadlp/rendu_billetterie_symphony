@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'evenement.titre.liste'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'evenement.titre.liste'|trans }}</h1>
+
+    <a class="btn btn-primary mb-3" href="{{ path('app_admin_evenement_new') }}">{{ 'action.ajouter'|trans }}</a>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">{{ 'evenement.champ.titre'|trans }}</th>
+                    <th scope="col">{{ 'evenement.champ.categorie'|trans }}</th>
+                    <th scope="col">{{ 'evenement.champ.date'|trans }}</th>
+                    <th scope="col">{{ 'evenement.champ.lieu'|trans }}</th>
+                    <th scope="col">{{ 'evenement.champ.places'|trans }}</th>
+                    <th scope="col">{{ 'evenement.champ.prix'|trans }}</th>
+                    <th scope="col">{{ 'action.titre'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for evenement in evenements %}
+                    <tr>
+                        <td>{{ evenement.titre }}</td>
+                        <td>{{ evenement.categorie.nom }}</td>
+                        <td>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+                        <td>{{ evenement.lieu }}</td>
+                        <td>{{ evenement.nbPlaces }}</td>
+                        <td>{{ evenement.prix }}</td>
+                        <td>{{ include('admin/evenement/_actions.html.twig', {evenement: evenement}) }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7">{{ 'evenement.aucun'|trans }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

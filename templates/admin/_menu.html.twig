@@ -2,6 +2,9 @@
 {% trans_default_domain 'admin' %}
 {% if is_granted('ROLE_ADMIN') %}
     <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_admin_evenement_index') }}">{{ 'menu.evenements'|trans }}</a>
+    </li>
+    <li class="nav-item">
         <a class="nav-link" href="{{ path('app_admin_categorie_index') }}">{{ 'menu.categories'|trans }}</a>
     </li>
 {% endif %}

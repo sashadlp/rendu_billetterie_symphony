@@ -1,4 +1,5 @@
 menu:
+    evenements: Événements
     categories: Catégories
 
 action:
@@ -24,3 +25,25 @@ categorie:
         modifiee: La catégorie a été modifiée.
         supprimee: La catégorie a été supprimée.
         utilisee: "Suppression impossible : cette catégorie contient des événements."
+
+evenement:
+    aucun: Aucun événement pour le moment.
+    choisir_categorie: Choisir une catégorie
+    titre:
+        liste: Gestion des événements
+        ajout: Ajouter un événement
+        modification: Modifier l'événement
+    champ:
+        titre: Titre
+        categorie: Catégorie
+        description: Description
+        date: Date et heure
+        lieu: Lieu
+        places: Nombre de places
+        prix: Prix (€)
+        affiche: Affiche (JPG ou PNG, 1 Mo maximum)
+    flash:
+        ajoute: L'événement a été ajouté.
+        modifie: L'événement a été modifié.
+        supprime: L'événement a été supprimé.
+        affiche_erreur: L'affiche n'a pas pu être enregistrée.

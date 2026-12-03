@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'admin' %}
+
+{% block title %}{{ 'evenement.titre.ajout'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'evenement.titre.ajout'|trans }}</h1>
+
+    {{ include('admin/evenement/_form.html.twig') }}
+{% endblock %}

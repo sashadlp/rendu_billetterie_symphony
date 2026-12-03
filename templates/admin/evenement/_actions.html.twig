@@ -1,0 +1,11 @@
+{# Boutons Modifier / Supprimer, visibles par les administrateurs uniquement.
+   Utilisation : {{ include('admin/evenement/_actions.html.twig', {evenement: evenement}) }} #}
+{% trans_default_domain 'admin' %}
+{% if is_granted('ROLE_ADMIN') %}
+    <a class="btn btn-sm btn-secondary" href="{{ path('app_admin_evenement_edit', {id: evenement.id}) }}">{{ 'action.modifier'|trans }}</a>
+    {# Suppression en POST avec jeton CSRF #}
+    <form class="d-inline" method="post" action="{{ path('app_admin_evenement_delete', {id: evenement.id}) }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token('delete' ~ evenement.id) }}">
+        <button class="btn btn-sm btn-danger">{{ 'action.supprimer'|trans }}</button>
+    </form>
+{% endif %}
