@@ -26,12 +26,19 @@
 
                     <ul class="navbar-nav ms-auto">
                         {% if app.user %}
+                         <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_mes_reservations') }}">Mes réservations</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_mon_compte') }}">Mon compte</a>
+                            </li>
                             <li class="nav-item">
                                 <span class="navbar-text me-3 text-light">{{ app.user.prenom }} {{ app.user.nom }}</span>
                             </li>
                             <li class="nav-item">
                                 <a class="btn btn-outline-light btn-sm" href="{{ path('app_logout') }}">Déconnexion</a>
                             </li>
+                           
                         {% else %}
                             <li class="nav-item me-2">
                                 <a class="btn btn-outline-light btn-sm" href="{{ path('app_login') }}">Connexion</a>
@@ -56,6 +63,7 @@
             {% endfor %}
 
             {% block body %}{% endblock %}
+            
         </main>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

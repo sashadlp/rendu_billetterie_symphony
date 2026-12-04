@@ -7,13 +7,14 @@ use App\Entity\Reservation;
 use App\Form\ReservationType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class EvenementController extends AbstractController
 {
-   //affichage d'un événement et gestion de la réservation
+    // Affichage d'un événement et gestion de la réservation
     #[Route('/evenement/{id}', name: 'app_evenement_show', requirements: ['id' => '\d+'])]
     public function show(Evenement $evenement, Request $request, EntityManagerInterface $em): Response
     {
@@ -29,11 +30,11 @@ final class EvenementController extends AbstractController
 
             $placesDemandees = $reservation->getNbPlaces();
 
-            // Vérification que levenment ne soit pas passé et qu'il reste bien des place
+            // Vérification que l'événement ne soit pas passé et qu'il reste bien des places
             if ($evenement->getDateEvenement() < new \DateTimeImmutable()) {
-                $this->addFlash('danger', 'Cet événement est déjà passé.');
+                $form->addError(new FormError('Cet événement est déjà passé.'));
             } elseif ($placesDemandees > $evenement->getPlacesRestantes()) {
-                $this->addFlash('danger', 'Il ne reste pas assez de places disponibles.');
+                $form->get('nbPlaces')->addError(new FormError('Il ne reste pas assez de places disponibles.'));
             } else {
                 // Renseigne automatiquement les champs non saisis dans le formulaire
                 $reservation->setUtilisateur($this->getUser());
