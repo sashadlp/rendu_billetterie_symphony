@@ -1,0 +1,69 @@
+app:
+    nom: Ticketing
+
+menu:
+    accueil: Home
+    mes_reservations: My bookings
+    mon_compte: My account
+    connexion: Log in
+    inscription: Sign up
+    deconnexion: Log out
+
+accueil:
+    titre: Upcoming events
+    toutes_categories: All categories
+    aucun_evenement: No upcoming events at the moment.
+    voir_evenement: View event
+
+evenement:
+    retour: ← Back to events
+    par_place: / ticket
+    places_disponibles: "Available seats:"
+    compteur_places: "{count, plural, =0 {Sold out} one {1 seat left out of #total#} other {# seats left out of #total#}}"
+    termine: This event has already taken place.
+    complet: "Sold out: no seats remaining."
+    connectez_vous: Log in
+    pour_reserver: to book your seats.
+    champ:
+        nb_places: Number of seats
+    action:
+        reserver: Book now
+    flash:
+        passe: This event has already passed.
+        plus_assez_places: Not enough seats available.
+        reservation_ok: Your booking has been confirmed!
+
+compte:
+    reservations:
+        titre: My bookings
+        aucune: You have no bookings yet.
+        decouvrir: Browse events
+        colonne:
+            evenement: Event
+            date: Event date
+            places: Seats
+            montant: Total amount
+            statut: Status
+            action: Action
+        statut:
+            confirmee: Confirmed
+            annulee: Cancelled
+        action:
+            annuler: Cancel
+            confirmer_annulation: Confirm cancellation of this booking?
+        flash:
+            non_autorise: You cannot cancel this booking.
+            jeton_invalide: Invalid security token.
+            deja_annulee: This booking is already cancelled.
+            evenement_passe: Cannot cancel a booking for an event that has already passed.
+            annulee_ok: Your booking has been cancelled.
+    profil:
+        titre: My account
+        champ:
+            nom: Last name
+            prenom: First name
+            email: Email address
+        action:
+            enregistrer: Save changes
+        flash:
+            mis_a_jour: Your profile has been updated.

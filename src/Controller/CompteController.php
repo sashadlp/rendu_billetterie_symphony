@@ -15,9 +15,8 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('ROLE_USER')]
 final class CompteController extends AbstractController
 {
-    /**
-     * Affiche la liste des réservations de l'utilisateur connecté.
-     */
+   //Affiche la liste des réservations de l'utilisateur connecté.
+     
     #[Route('/mes-reservations', name: 'app_mes_reservations', methods: ['GET'])]
     public function mesReservations(): Response
     {
@@ -29,9 +28,8 @@ final class CompteController extends AbstractController
         ]);
     }
 
-    /**
-     * Annule une réservation de l'utilisateur connecté (requête POST protégée par jeton CSRF).
-     */
+    // Annule une réservation de l'utilisateur connecté (requête POST protégée par jeton CSRF).
+     
     #[Route('/mes-reservations/{id}/annuler', name: 'app_reservation_annuler', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function annulerReservation(Reservation $reservation, Request $request, EntityManagerInterface $em): Response
     {
@@ -63,9 +61,9 @@ final class CompteController extends AbstractController
         return $this->redirectToRoute('app_mes_reservations');
     }
 
-    /**
-     * Affiche et traite le formulaire de modification des informations personnelles de l'utilisateur.
-     */
+    
+    //Affiche et traite le formulaire de modification des informations personnelles de l'utilisateur.
+    
     #[Route('/mon-compte', name: 'app_mon_compte', methods: ['GET', 'POST'])]
     public function monCompte(Request $request, EntityManagerInterface $em): Response
     {

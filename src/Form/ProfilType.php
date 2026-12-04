@@ -16,7 +16,7 @@ class ProfilType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // Uniquement les informations modifiables par l'utilisateur
+        // Uniquement les informations modifiables par l'utilisateur (nom, prénom et email)
         $builder
             ->add('nom', TextType::class, [
                 'label' => 'Nom',
