@@ -1,0 +1,11 @@
+erreur:
+    retour: Back to home
+    403:
+        titre: Access denied
+        message: You do not have permission to access this page.
+    404:
+        titre: Page not found
+        message: The page you requested does not exist or no longer exists.
+    500:
+        titre: Server error
+        message: Something went wrong, please try again later.

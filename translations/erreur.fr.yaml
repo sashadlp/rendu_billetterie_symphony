@@ -1,0 +1,11 @@
+erreur:
+    retour: Retour à l'accueil
+    403:
+        titre: Accès refusé
+        message: Vous n'avez pas les droits nécessaires pour accéder à cette page.
+    404:
+        titre: Page introuvable
+        message: La page demandée n'existe pas ou n'existe plus.
+    500:
+        titre: Erreur du serveur
+        message: Une erreur est survenue, veuillez réessayer plus tard.
