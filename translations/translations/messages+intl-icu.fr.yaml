@@ -1,0 +1,69 @@
+app:
+    nom: Billetterie
+
+menu:
+    accueil: Accueil
+    mes_reservations: Mes réservations
+    mon_compte: Mon compte
+    connexion: Connexion
+    inscription: Inscription
+    deconnexion: Déconnexion
+
+accueil:
+    titre: Événements à venir
+    toutes_categories: Toutes les catégories
+    aucun_evenement: Aucun événement à venir pour le moment.
+    voir_evenement: Voir l'événement
+
+evenement:
+    retour: ← Retour aux événements
+    par_place: / place
+    places_disponibles: "Places disponibles :"
+    compteur_places: "{count, plural, =0 {Complet} one {1 place restante sur #total#} other {# places restantes sur #total#}}"
+    termine: Cet événement est terminé.
+    complet: "Complet : aucune place restante."
+    connectez_vous: Connectez-vous
+    pour_reserver: pour réserver vos places.
+    champ:
+        nb_places: Nombre de places
+    action:
+        reserver: Réserver
+    flash:
+        passe: Cet événement est déjà passé.
+        plus_assez_places: Il ne reste pas assez de places disponibles.
+        reservation_ok: Votre réservation a bien été enregistrée !
+
+compte:
+    reservations:
+        titre: Mes réservations
+        aucune: Vous n'avez aucune réservation pour le moment.
+        decouvrir: Découvrir les événements
+        colonne:
+            evenement: Événement
+            date: Date de l'événement
+            places: Places
+            montant: Montant total
+            statut: Statut
+            action: Action
+        statut:
+            confirmee: Confirmée
+            annulee: Annulée
+        action:
+            annuler: Annuler
+            confirmer_annulation: Confirmer l'annulation de cette réservation ?
+        flash:
+            non_autorise: Vous ne pouvez pas annuler cette réservation.
+            jeton_invalide: Jeton de sécurité invalide.
+            deja_annulee: Cette réservation est déjà annulée.
+            evenement_passe: Impossible d'annuler une réservation pour un événement déjà passé.
+            annulee_ok: Votre réservation a bien été annulée.
+    profil:
+        titre: Mon compte
+        champ:
+            nom: Nom
+            prenom: Prénom
+            email: Adresse e-mail
+        action:
+            enregistrer: Enregistrer les modifications
+        flash:
+            mis_a_jour: Vos informations ont bien été mises à jour.

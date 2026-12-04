@@ -1,0 +1,13 @@
+reservation:
+    nb_places:
+        vide: Veuillez indiquer un nombre de places.
+        positif: Le nombre de places doit être supérieur à 0.
+
+profil:
+    nom:
+        vide: Veuillez saisir votre nom.
+    prenom:
+        vide: Veuillez saisir votre prénom.
+    email:
+        vide: Veuillez saisir votre adresse e-mail.
+        invalide: Veuillez saisir une adresse e-mail valide.

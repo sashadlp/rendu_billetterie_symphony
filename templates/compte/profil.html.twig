@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte - Billetterie{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h1 class="mb-4">Mon compte</h1>
+
+            <div class="card">
+                <div class="card-body">
+                    {# Affiche le formulaire de modification des informations personnelles #}
+                    {{ form(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

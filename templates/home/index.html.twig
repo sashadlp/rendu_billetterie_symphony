@@ -35,7 +35,12 @@
                             <p class="card-text text-muted mb-1">
                                 {{ evenement.dateEvenement|date('d/m/Y à H:i') }} — {{ evenement.lieu }}
                             </p>
-                            <p class="fw-bold">{{ evenement.prix }} €</p>
+                            <p class="fw-bold mb-0">{{ evenement.prix }} €</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <a href="{{ path('app_evenement_show', { id: evenement.id }) }}" class="btn btn-primary w-100">
+                                Voir l'événement
+                            </a>
                         </div>
                     </div>
                 </div>

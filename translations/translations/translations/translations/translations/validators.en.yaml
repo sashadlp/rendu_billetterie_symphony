@@ -1,0 +1,13 @@
+reservation:
+    nb_places:
+        vide: Please enter a number of seats.
+        positif: The number of seats must be greater than 0.
+
+profil:
+    nom:
+        vide: Please enter your last name.
+    prenom:
+        vide: Please enter your first name.
+    email:
+        vide: Please enter your email address.
+        invalide: Please enter a valid email address.
