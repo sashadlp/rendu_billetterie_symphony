@@ -19,7 +19,7 @@ evenement:
     retour: ← Retour aux événements
     par_place: / place
     places_disponibles: "Places disponibles :"
-    compteur_places: "{count, plural, =0 {Complet} one {1 place restante sur #total#} other {# places restantes sur #total#}}"
+    compteur_places: "{count, plural, =0 {Complet} one {1 place restante sur {total}} other {# places restantes sur {total}}}"
     termine: Cet événement est terminé.
     complet: "Complet : aucune place restante."
     connectez_vous: Connectez-vous
@@ -39,12 +39,13 @@ compte:
         aucune: Vous n'avez aucune réservation pour le moment.
         decouvrir: Découvrir les événements
         colonne:
-            evenement: Événement
-            date: Date de l'événement
-            places: Places
-            montant: Montant total
-            statut: Statut
-            action: Action
+          evenement: Événement
+          date: Date de l'événement
+          date_reservation: Date de réservation
+          places: Places
+          montant: Montant total
+          statut: Statut
+          action: Action
         statut:
             confirmee: Confirmée
             annulee: Annulée

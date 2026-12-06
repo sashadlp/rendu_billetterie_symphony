@@ -15,11 +15,10 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * Gestion des événements, réservée aux administrateurs
- */
+//Gestion des événements, réservée aux administrateurs
+ 
 #[Route('/admin/evenement', name: 'app_admin_evenement_')]
-#[IsGranted('ROLE_ADMIN')]
+#[IsGranted('ROLE_ADMIN')]//verifie que l'utilisateur est connecté et qu'il a le rôle ROLE_ADMIN
 class EvenementController extends AbstractController
 {
     public function __construct(
@@ -56,6 +55,7 @@ class EvenementController extends AbstractController
     }
 
     #[Route('/{id}/modifier', name: 'edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    
     public function edit(Request $request, Evenement $evenement): Response
     {
         $form = $this->createForm(EvenementType::class, $evenement);
@@ -81,9 +81,8 @@ class EvenementController extends AbstractController
         return $this->render('admin/evenement/edit.html.twig', ['form' => $form]);
     }
 
-    /**
-     * Supprime aussi les réservations (cascade) et l'affiche (PostRemove) de l'événement
-     */
+    //Supprime aussi les réservations (cascade) et l'affiche (PostRemove) de l'événement
+     
     #[Route('/{id}/supprimer', name: 'delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Request $request, Evenement $evenement): Response
     {
@@ -98,9 +97,9 @@ class EvenementController extends AbstractController
         return $this->redirectToRoute('app_admin_evenement_index', [], Response::HTTP_SEE_OTHER);
     }
 
-    /**
-     * Déplace l'affiche envoyée dans le dossier d'upload sous un nom unique
-     */
+    
+    //Déplace l'affiche envoyée dans le dossier d'upload sous un nom unique
+
     private function enregistrerAffiche(?UploadedFile $fichier, Evenement $evenement): void
     {
         if ($fichier === null) {

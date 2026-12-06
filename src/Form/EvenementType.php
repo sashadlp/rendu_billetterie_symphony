@@ -18,6 +18,7 @@ use Symfony\Component\Validator\Constraints\File;
 
 class EvenementType extends AbstractType
 {
+    //formulaire de création et de modification d'un événement
     
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {

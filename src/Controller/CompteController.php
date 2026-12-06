@@ -11,12 +11,13 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
+//verifie que l'utilisateur est connecté avant d'accéder aux actions du contrôleur
 #[IsGranted('ROLE_USER')]
 final class CompteController extends AbstractController
 {
-   //Affiche la liste des réservations de l'utilisateur connecté.
-     
+    // Affiche les réservations de l'utilisateur connecté  
     #[Route('/mes-reservations', name: 'app_mes_reservations', methods: ['GET'])]
     public function mesReservations(): Response
     {
@@ -28,45 +29,49 @@ final class CompteController extends AbstractController
         ]);
     }
 
-    // Annule une réservation de l'utilisateur connecté (requête POST protégée par jeton CSRF).
-     
+    // Annule une réservation de l'utilisateur connecté 
     #[Route('/mes-reservations/{id}/annuler', name: 'app_reservation_annuler', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function annulerReservation(Reservation $reservation, Request $request, EntityManagerInterface $em): Response
-    {
-        // Vérifie que la réservation appartient bien à l'utilisateur connecté
+    public function annulerReservation(
+        Reservation $reservation,
+        Request $request,
+        EntityManagerInterface $em,
+        TranslatorInterface $translator
+    ): Response {
+        // Vérifie que la réservation est bien attribuée à l'utilisateur connecté
         if ($reservation->getUtilisateur() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('Vous ne pouvez pas annuler cette réservation.');
+            throw $this->createAccessDeniedException($translator->trans('compte.reservations.flash.non_autorise'));
         }
 
         // Vérifie la validité du jeton CSRF
         if (!$this->isCsrfTokenValid('annuler' . $reservation->getId(), $request->request->get('_token'))) {
-            $this->addFlash('danger', 'Jeton de sécurité invalide.');
+            $this->addFlash('danger', $translator->trans('compte.reservations.flash.jeton_invalide'));
 
             return $this->redirectToRoute('app_mes_reservations');
         }
 
         // Empêche d'annuler une réservation déjà annulée ou pour un événement passé
         if (!$reservation->isEtat()) {
-            $this->addFlash('warning', 'Cette réservation est déjà annulée.');
+            $this->addFlash('warning', $translator->trans('compte.reservations.flash.deja_annulee'));
         } elseif ($reservation->getEvenement()->getDateEvenement() < new \DateTimeImmutable()) {
-            $this->addFlash('danger', 'Impossible d\'annuler une réservation pour un événement déjà passé.');
+            $this->addFlash('danger', $translator->trans('compte.reservations.flash.evenement_passe'));
         } else {
             // Passe l'état à false pour libérer les places sans supprimer l'historique
             $reservation->setEtat(false);
             $em->flush();
 
-            $this->addFlash('success', 'Votre réservation a bien été annulée.');
+            $this->addFlash('success', $translator->trans('compte.reservations.flash.annulee_ok'));
         }
 
         return $this->redirectToRoute('app_mes_reservations');
     }
 
-    
-    //Affiche et traite le formulaire de modification des informations personnelles de l'utilisateur.
-    
+    // Affiche et traite le formulaire de modification des informations personnelles de l'utilisateur
     #[Route('/mon-compte', name: 'app_mon_compte', methods: ['GET', 'POST'])]
-    public function monCompte(Request $request, EntityManagerInterface $em): Response
-    {
+    public function monCompte(
+        Request $request,
+        EntityManagerInterface $em,
+        TranslatorInterface $translator
+    ): Response {
         /** @var Utilisateur $utilisateur */
         $utilisateur = $this->getUser();
 
@@ -75,7 +80,7 @@ final class CompteController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $em->flush();
-            $this->addFlash('success', 'Vos informations ont bien été mises à jour.');
+            $this->addFlash('success', $translator->trans('compte.profil.flash.mis_a_jour'));
 
             return $this->redirectToRoute('app_mon_compte');
         }

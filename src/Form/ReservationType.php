@@ -15,20 +15,20 @@ class ReservationType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // On ne conserve que le nombre de places ; les autres champs sont remplis automatiquement dans le contrôleur
+        //formulaire de reservation du nombre de places pour un evenement
         $builder
             ->add('nbPlaces', IntegerType::class, [
-                'label' => 'Nombre de places',
+                'label' => 'evenement.champ.nb_places',
                 'attr' => [
                     'min' => 1,
                 ],
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez indiquer un nombre de places.'),
-                    new Positive(message: 'Le nombre de places doit être supérieur à 0.'),
+                    new NotBlank(message: 'reservation.nb_places.vide'),
+                    new Positive(message: 'reservation.nb_places.positif'),
                 ],
             ])
             ->add('reserver', SubmitType::class, [
-                'label' => 'Réserver',
+                'label' => 'evenement.action.reserver',
                 'attr' => ['class' => 'btn btn-primary'],
             ])
         ;

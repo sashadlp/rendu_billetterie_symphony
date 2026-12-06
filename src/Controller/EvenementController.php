@@ -11,13 +11,18 @@ use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class EvenementController extends AbstractController
 {
-    // Affichage d'un événement et gestion de la réservation
+    // Affiche les détails d'un événement et permet de réserver des places
     #[Route('/evenement/{id}', name: 'app_evenement_show', requirements: ['id' => '\d+'])]
-    public function show(Evenement $evenement, Request $request, EntityManagerInterface $em): Response
-    {
+    public function show(
+        Evenement $evenement,
+        Request $request,
+        EntityManagerInterface $em,
+        TranslatorInterface $translator
+    ): Response {
         // Préparation du formulaire de réservation
         $reservation = new Reservation();
         $form = $this->createForm(ReservationType::class, $reservation);
@@ -25,16 +30,16 @@ final class EvenementController extends AbstractController
 
         // Traitement uniquement si le formulaire est soumis et valide
         if ($form->isSubmitted() && $form->isValid()) {
-            // Sécurité : bloque la soumission si l'utilisateur n'est pas connecté
+            //blocage de la soumission si l'utilisateur n'est pas connecté
             $this->denyAccessUnlessGranted('ROLE_USER');
 
             $placesDemandees = $reservation->getNbPlaces();
 
             // Vérification que l'événement ne soit pas passé et qu'il reste bien des places
             if ($evenement->getDateEvenement() < new \DateTimeImmutable()) {
-                $form->addError(new FormError('Cet événement est déjà passé.'));
+                $form->addError(new FormError($translator->trans('evenement.flash.passe')));
             } elseif ($placesDemandees > $evenement->getPlacesRestantes()) {
-                $form->get('nbPlaces')->addError(new FormError('Il ne reste pas assez de places disponibles.'));
+                $form->get('nbPlaces')->addError(new FormError($translator->trans('evenement.flash.plus_assez_places')));
             } else {
                 // Renseigne automatiquement les champs non saisis dans le formulaire
                 $reservation->setUtilisateur($this->getUser());
@@ -45,7 +50,7 @@ final class EvenementController extends AbstractController
                 $em->persist($reservation);
                 $em->flush();
 
-                $this->addFlash('success', 'Votre réservation a bien été enregistrée !');
+                $this->addFlash('success', $translator->trans('evenement.flash.reservation_ok'));
 
                 return $this->redirectToRoute('app_mes_reservations');
             }

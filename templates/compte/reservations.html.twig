@@ -1,26 +1,27 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes réservations - Billetterie{% endblock %}
+{% block title %}{{ 'compte.reservations.titre'|trans }} - {{ 'app.nom'|trans }}{% endblock %}
 
 {% block body %}
-    <h1 class="mb-4">Mes réservations</h1>
+    <h1 class="mb-4">{{ 'compte.reservations.titre'|trans }}</h1>
 
     {% if reservations is empty %}
         <div class="alert alert-info">
-            Vous n'avez aucune réservation pour le moment.
-            <a href="{{ path('app_home') }}">Découvrir les événements</a>
+            {{ 'compte.reservations.aucune'|trans }}
+            <a href="{{ path('app_home') }}">{{ 'compte.reservations.decouvrir'|trans }}</a>
         </div>
     {% else %}
         <div class="table-responsive">
             <table class="table table-striped align-middle">
                 <thead>
                     <tr>
-                        <th>Événement</th>
-                        <th>Date de l'événement</th>
-                        <th>Places</th>
-                        <th>Montant total</th>
-                        <th>Statut</th>
-                        <th>Action</th>
+                        <th>{{ 'compte.reservations.colonne.evenement'|trans }}</th>
+                        <th>{{ 'compte.reservations.colonne.date'|trans }}</th>
+                        <th>{{ 'compte.reservations.colonne.date_reservation'|trans }}</th>
+                        <th>{{ 'compte.reservations.colonne.places'|trans }}</th>
+                        <th>{{ 'compte.reservations.colonne.montant'|trans }}</th>
+                        <th>{{ 'compte.reservations.colonne.statut'|trans }}</th>
+                        <th>{{ 'compte.reservations.colonne.action'|trans }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -33,21 +34,22 @@
                                 </a>
                             </td>
                             <td>{{ reservation.evenement.dateEvenement|date('d/m/Y à H:i') }}</td>
+                            <td>{{ reservation.dateReservation|date('d/m/Y à H:i') }}</td>
                             <td>{{ reservation.nbPlaces }}</td>
                             <td>{{ reservation.nbPlaces * reservation.evenement.prix }} €</td>
                             <td>
                                 {% if reservation.etat %}
-                                    <span class="badge bg-success">Confirmée</span>
+                                    <span class="badge bg-success">{{ 'compte.reservations.statut.confirmee'|trans }}</span>
                                 {% else %}
-                                    <span class="badge bg-secondary">Annulée</span>
+                                    <span class="badge bg-secondary">{{ 'compte.reservations.statut.annulee'|trans }}</span>
                                 {% endif %}
                             </td>
                             <td>
-                                {# Bouton d'annulation uniquement si la réservation est active et l'événement à venir #}
+                                {# Bouton d'annulation uniquement si la réservation est active et l'événement n'est pas encore passé #}
                                 {% if reservation.etat and reservation.evenement.dateEvenement > date() %}
-                                    <form method="post" action="{{ path('app_reservation_annuler', {id: reservation.id}) }}" onsubmit="return confirm('Confirmer l\'annulation de cette réservation ?');">
+                                    <form method="post" action="{{ path('app_reservation_annuler', {id: reservation.id}) }}" onsubmit="return confirm('{{ 'compte.reservations.action.confirmer_annulation'|trans|e('js') }}');">
                                         <input type="hidden" name="_token" value="{{ csrf_token('annuler' ~ reservation.id) }}">
-                                        <button type="submit" class="btn btn-outline-danger btn-sm">Annuler</button>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">{{ 'compte.reservations.action.annuler'|trans }}</button>
                                     </form>
                                 {% else %}
                                     <span class="text-muted">—</span>

@@ -1,14 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil - Billetterie{% endblock %}
+{% block title %}{{ 'menu.accueil'|trans }} - {{ 'app.nom'|trans }}{% endblock %}
 
 {% block body %}
-    <h1 class="mb-4">Événements à venir</h1>
+    <h1 class="mb-4">{{ 'accueil.titre'|trans }}</h1>
 
     {# Filtre par catégorie #}
     <div class="mb-4">
         <a href="{{ path('app_home') }}" class="btn btn-sm {{ categorieActive is null ? 'btn-primary' : 'btn-outline-primary' }}">
-            Toutes les catégories
+            {{ 'accueil.toutes_categories'|trans }}
         </a>
         {% for categorie in categories %}
             <a href="{{ path('app_home', { categorie: categorie.id }) }}"
@@ -20,7 +20,7 @@
 
     {# Liste des événements #}
     {% if evenements is empty %}
-        <div class="alert alert-info">Aucun événement à venir pour le moment.</div>
+        <div class="alert alert-info">{{ 'accueil.aucun_evenement'|trans }}</div>
     {% else %}
         <div class="row row-cols-1 row-cols-md-3 g-4">
             {% for evenement in evenements %}
@@ -39,7 +39,7 @@
                         </div>
                         <div class="card-footer bg-transparent border-top-0">
                             <a href="{{ path('app_evenement_show', { id: evenement.id }) }}" class="btn btn-primary w-100">
-                                Voir l'événement
+                                {{ 'accueil.voir_evenement'|trans }}
                             </a>
                         </div>
                     </div>

@@ -15,3 +15,5 @@
    `php bin/console d:d:c`
 6. Exécuter les migrations :
    `php bin/console d:m:m`
+
+**Pour information le projet est régler par defaut en Français pour modifier la langue aller dans le fichier config/packages/translation.yaml et changer la valeur par EN**

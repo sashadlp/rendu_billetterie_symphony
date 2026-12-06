@@ -16,29 +16,29 @@ class ProfilType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // Uniquement les informations modifiables par l'utilisateur (nom, prénom et email)
+        // formulaire pour modifier le profil de l'utilisateur connecté (uniquement nom prenom et mail)
         $builder
             ->add('nom', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'compte.profil.champ.nom',
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez saisir votre nom.'),
+                    new NotBlank(message: 'profil.nom.vide'),
                 ],
             ])
             ->add('prenom', TextType::class, [
-                'label' => 'Prénom',
+                'label' => 'compte.profil.champ.prenom',
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez saisir votre prénom.'),
+                    new NotBlank(message: 'profil.prenom.vide'),
                 ],
             ])
             ->add('email', EmailType::class, [
-                'label' => 'Adresse e-mail',
+                'label' => 'compte.profil.champ.email',
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez saisir votre adresse e-mail.'),
-                    new Email(message: 'Veuillez saisir une adresse e-mail valide.'),
+                    new NotBlank(message: 'profil.email.vide'),
+                    new Email(message: 'profil.email.invalide'),
                 ],
             ])
             ->add('enregistrer', SubmitType::class, [
-                'label' => 'Enregistrer les modifications',
+                'label' => 'compte.profil.action.enregistrer',
                 'attr' => ['class' => 'btn btn-primary'],
             ])
         ;

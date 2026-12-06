@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ evenement.titre }} - Billetterie{% endblock %}
+{% block title %}{{ evenement.titre }} - {{ 'app.nom'|trans }}{% endblock %}
 
 {% block body %}
     
-    <a href="{{ path('app_home') }}" class="btn btn-outline-secondary btn-sm mb-3">← Retour aux événements</a>
+    <a href="{{ path('app_home') }}" class="btn btn-outline-secondary btn-sm mb-3">{{ 'evenement.retour'|trans }}</a>
 
     <div class="row">
-        {# Colonne gauche : affiche et informations de l'événement(date titre affiche description) #}
+        {# Colonne de gauche : affiche et informations de l'événement(date titre affiche description) #}
         <div class="col-md-8">
             {% if evenement.affiche %}
                 <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" class="img-fluid rounded mb-3" alt="{{ evenement.titre }}">
@@ -21,26 +21,27 @@
             <p>{{ evenement.description }}</p>
         </div>
 
-        {# Colonne droite : tarif, places restantes et formulaire de réservation #}
+        {# Colonne de droite : tarif, places restantes et formulaire de réservation #}
         <div class="col-md-4">
             <div class="card">
                 <div class="card-body">
-                    <h4 class="card-title">{{ evenement.prix }} € <small class="text-muted fs-6">/ place</small></h4>
+                    <h4 class="card-title">{{ evenement.prix }} € <small class="text-muted fs-6">{{ 'evenement.par_place'|trans }}</small></h4>
 
                     <p class="mb-3">
-                        <strong>Places disponibles :</strong> {{ evenement.placesRestantes }} / {{ evenement.nbPlaces }}
+                        <strong>{{ 'evenement.places_disponibles'|trans }}</strong>
+                        {{ 'evenement.compteur_places'|trans({ count: evenement.placesRestantes, total: evenement.nbPlaces }) }}
                     </p>
 
                     {# Affichage conditionné a l'état de l'événement et la connexion #}
                     {% if evenement.dateEvenement < date() %}
-                        <div class="alert alert-secondary mb-0">Cet événement est terminé.</div>
+                        <div class="alert alert-secondary mb-0">{{ 'evenement.termine'|trans }}</div>
                     {% elseif evenement.placesRestantes == 0 %}
-                        <div class="alert alert-warning mb-0">Complet : aucune place restante.</div>
+                        <div class="alert alert-warning mb-0">{{ 'evenement.complet'|trans }}</div>
                     {% elseif app.user %}
                         {{ form(form) }}
                     {% else %}
                         <div class="alert alert-info mb-0">
-                            <a href="{{ path('app_login') }}">Connectez-vous</a> pour réserver vos places.
+                            <a href="{{ path('app_login') }}">{{ 'evenement.connectez_vous'|trans }}</a> {{ 'evenement.pour_reserver'|trans }}
                         </div>
                     {% endif %}
                 </div>

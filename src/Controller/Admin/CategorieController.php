@@ -13,11 +13,10 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * Gestion des catégories, réservée aux administrateurs
- */
+//Gestion des catégories(espace réservée aux administrateurs)
+ 
 #[Route('/admin/categorie', name: 'app_admin_categorie_')]
-#[IsGranted('ROLE_ADMIN')]
+#[IsGranted('ROLE_ADMIN')]//verifie que l'utilisateur est connecté et qu'il a le rôle ROLE_ADMIN 
 class CategorieController extends AbstractController
 {
     public function __construct(
@@ -27,6 +26,7 @@ class CategorieController extends AbstractController
     }
 
     #[Route('', name: 'index', methods: ['GET'])]
+    // Affiche la liste des catégories
     public function index(CategorieRepository $categorieRepository): Response
     {
         return $this->render('admin/categorie/index.html.twig', [
@@ -35,6 +35,7 @@ class CategorieController extends AbstractController
     }
 
     #[Route('/ajouter', name: 'new', methods: ['GET', 'POST'])]
+    
     public function new(Request $request): Response
     {
         $categorie = new Categorie();
@@ -53,6 +54,7 @@ class CategorieController extends AbstractController
     }
 
     #[Route('/{id}/modifier', name: 'edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    // Affiche le formulaire de modification d'une catégorie
     public function edit(Request $request, Categorie $categorie): Response
     {
         $form = $this->createForm(CategorieType::class, $categorie);
