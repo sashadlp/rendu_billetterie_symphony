@@ -68,3 +68,13 @@ compte:
             enregistrer: Save changes
         flash:
             mis_a_jour: Your profile has been updated.
+
+inscription:
+    mot_de_passe: Password
+    valider: Sign up
+    flash:
+        ok: Your account has been created, you are now logged in.
+
+connexion:
+    deja_connecte: "You are logged in as {email},"
+    valider: Log in

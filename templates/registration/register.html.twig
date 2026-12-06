@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Inscription{% endblock %}
+{% block title %}{{ 'menu.inscription'|trans }} - {{ 'app.nom'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Inscription</h1>
+    <h1>{{ 'menu.inscription'|trans }}</h1>
 
     {{ form_errors(registrationForm) }}
 
@@ -13,6 +13,6 @@
         {{ form_row(registrationForm.email) }}
         {{ form_row(registrationForm.plainPassword) }}
 
-        <button type="submit" class="btn btn-primary">S'inscrire</button>
+        <button type="submit" class="btn btn-primary">{{ 'inscription.valider'|trans }}</button>
     {{ form_end(registrationForm) }}
 {% endblock %}

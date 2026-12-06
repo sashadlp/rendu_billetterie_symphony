@@ -38,4 +38,6 @@ Pour un simple administrateur, mettre `ROLE_ADMIN` à la place de `ROLE_SUPER_AD
 
 Chaque rôle a aussi les accès des rôles précédents.
 
-**Pour information le projet est régler par defaut en Français pour modifier la langue aller dans le fichier config/packages/translation.yaml et changer la valeur par EN**
+## Langue
+
+Le site est en français par défaut. Pour le passer en anglais, remplacer `fr` par `en` à la ligne `default_locale` du fichier `config/packages/translation.yaml`.

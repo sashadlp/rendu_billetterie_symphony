@@ -10,9 +10,9 @@ use Twig\Environment;
 
 class PagesErreurTest extends KernelTestCase
 {
-    #[TestWith([403, 'Access denied'])]
-    #[TestWith([404, 'Page not found'])]
-    #[TestWith([500, 'Server error'])]
+    #[TestWith([403, 'Accès refusé'])]
+    #[TestWith([404, 'Page introuvable'])]
+    #[TestWith([500, 'Erreur du serveur'])]
     public function testPagePersonnalisee(int $code, string $titre): void
     {
         self::getContainer()->get(RequestStack::class)->push(Request::create('/'));

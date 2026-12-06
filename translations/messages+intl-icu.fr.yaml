@@ -68,3 +68,13 @@ compte:
             enregistrer: Enregistrer les modifications
         flash:
             mis_a_jour: Vos informations ont bien été mises à jour.
+
+inscription:
+    mot_de_passe: Mot de passe
+    valider: S'inscrire
+    flash:
+        ok: Votre compte a bien été créé, vous êtes connecté.
+
+connexion:
+    deja_connecte: "Vous êtes connecté en tant que {email},"
+    valider: Se connecter

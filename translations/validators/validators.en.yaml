@@ -11,3 +11,12 @@ profil:
     email:
         vide: Please enter your email address.
         invalide: Please enter a valid email address.
+
+utilisateur:
+    email:
+        unique: An account already exists with this email address.
+
+inscription:
+    mot_de_passe:
+        vide: Please enter a password.
+        trop_court: Your password must be at least {{ limit }} characters long.

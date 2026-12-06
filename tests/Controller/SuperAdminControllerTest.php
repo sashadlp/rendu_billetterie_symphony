@@ -67,7 +67,7 @@ class SuperAdminControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorCount(2, 'tbody tr');
         self::assertAnySelectorTextContains('tbody tr', 'Durand');
-        self::assertAnySelectorTextContains('tbody tr', 'Cancelled');
+        self::assertAnySelectorTextContains('tbody tr', 'Annulée');
 
         // Les réservations d'un événement non complet sont accessibles depuis la liste des événements
         $this->client->request('GET', '/admin/evenement');

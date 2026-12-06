@@ -11,3 +11,12 @@ profil:
     email:
         vide: Veuillez saisir votre adresse e-mail.
         invalide: Veuillez saisir une adresse e-mail valide.
+
+utilisateur:
+    email:
+        unique: Un compte existe déjà avec cette adresse e-mail.
+
+inscription:
+    mot_de_passe:
+        vide: Veuillez saisir un mot de passe.
+        trop_court: Votre mot de passe doit contenir au moins {{ limit }} caractères.

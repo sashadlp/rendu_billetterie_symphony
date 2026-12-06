@@ -33,7 +33,7 @@
                             <span class="badge bg-secondary mb-2">{{ evenement.categorie.nom }}</span>
                             <h5 class="card-title">{{ evenement.titre }}</h5>
                             <p class="card-text text-muted mb-1">
-                                {{ evenement.dateEvenement|date('d/m/Y à H:i') }} — {{ evenement.lieu }}
+                                {{ evenement.dateEvenement|date('d/m/Y H:i') }} — {{ evenement.lieu }}
                             </p>
                             <p class="fw-bold mb-0">{{ evenement.prix }} €</p>
                         </div>

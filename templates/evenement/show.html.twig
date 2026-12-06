@@ -15,8 +15,10 @@
 
             <span class="badge bg-secondary mb-2">{{ evenement.categorie.nom }}</span>
             <h1>{{ evenement.titre }}</h1>
+            {# Boutons modifier / supprimer pour les administrateurs #}
+            <div class="mb-3">{{ include('admin/evenement/_actions.html.twig', {evenement: evenement}) }}</div>
             <p class="text-muted">
-                Le {{ evenement.dateEvenement|date('d/m/Y à H:i') }} — {{ evenement.lieu }}
+                {{ evenement.dateEvenement|date('d/m/Y H:i') }} — {{ evenement.lieu }}
             </p>
             <p>{{ evenement.description }}</p>
         </div>

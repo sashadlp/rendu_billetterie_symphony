@@ -85,6 +85,11 @@ final class CompteController extends AbstractController
             return $this->redirectToRoute('app_mon_compte');
         }
 
+        // Saisie refusée : on recharge l'utilisateur depuis la base, sinon Symfony le déconnecte
+        if ($form->isSubmitted()) {
+            $em->refresh($utilisateur);
+        }
+
         return $this->render('compte/profil.html.twig', [
             'form' => $form,
         ]);
